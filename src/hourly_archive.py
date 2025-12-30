@@ -3,16 +3,16 @@ from config import ARCHIVE_URL
 from datetime import datetime, timedelta
 
 # Get the current local date and time as a datetime object (naive, no timezone info)
-current_time = datetime.now().date()
+current_date = datetime.now().date()
 days_to_subtract = 7
-aweekago = current_time - timedelta(days=days_to_subtract)
+aweekago = current_date - timedelta(days=days_to_subtract)
 
 
 # print(current_time)
 # print(aweekago)
 
 
-def get_hour_temp(lat, lon, timezone, start=aweekago, end=current_time) -> dict:
+def get_hour_temp(lat, lon, timezone, start=aweekago, end=current_date) -> dict:
     """
     Docstring for get_hour_temp
     
@@ -27,8 +27,8 @@ def get_hour_temp(lat, lon, timezone, start=aweekago, end=current_time) -> dict:
     params = {
         "latitude": lat,
         "longitude": lon,
-        "start_date": "2025-12-01",
-        "end_date": "2025-12-03",
+        "start_date": start,
+        "end_date": end,
         "hourly": "temperature_2m",
         "timezone": timezone,
     }
